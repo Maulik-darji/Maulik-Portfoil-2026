@@ -1,1454 +1,1462 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Resize Social Handle Links</title>
-<style>
-  * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  word-spacing: 0.15em;
-}
-
-html, body {
-  font-family: Inter, sans-serif;
-  background-color: #000;
-  color: white;
-  min-height: 100%;
-}
-
-.container {
-  display: flex;
-  min-height: 100vh;
-  width: 100vw;
-}
-
-aside.left {
-  width: 50vw;
-  min-height: 100vh;
-  padding: 40px;
-  background-color: #000;
-  overflow: hidden;
-  position: fixed;
-  left: 0;
-  top: 0;
-}
-
-.right {
-  width: 50vw;
-  min-height: 100vh;
-  overflow-y: auto;
-  margin-left: 50vw;
-  background-color: #000;
-  padding: 40px;
-  color: white;
-  position: relative;
-}
-
-.right section {
-  margin-bottom: 40px;
-}
-
-.right h2 {
-  padding-top: 80px;
-  font-size: 14px;
-  font-weight: 600;
-  color: rgb(122, 122, 122);
-  margin-bottom: 20px;
-  text-transform: uppercase;
-  user-select: none;
-}
-
-.right .intro p {
-  font-size: 15px;
-  line-height: 1.8;
-  max-width: 600px;
-  margin-bottom: 15px;
-  word-spacing: 0.15em;
-  letter-spacing: 0.02em;
-}
-
-.right .projects {
-  display: flex;
-  flex-direction: row;
-  overflow-x: auto;
-  overflow-y: hidden;
-  gap: 20px;
-  padding-bottom: 10px;
-  max-width: 100%;
-  -webkit-overflow-scrolling: touch;
-  scroll-behavior: smooth;
-  scroll-snap-type: x proximity;
-  padding: 20px 40px;
-  -webkit-user-drag: none;
-}
-
-.right .projects .project-container {
-  display: flex;
-  flex-direction: row;
-  gap: 20px;
-  flex-wrap: nowrap;
-}
-
-.right .projects::-webkit-scrollbar {
-  height: 8px;
-}
-
-.right .projects::-webkit-scrollbar-track {
-  background: #505050;
-}
-
-.right .projects::-webkit-scrollbar-thumb {
-  background: linear-gradient(90deg, #4fa4ff, #a36bff);
-  border-radius: 4px;
-}
-
-.right .project-card {
-  background-color: #222;
-  border-radius: 12px;
-  padding: 20px;
-  width: 200px;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  transition: transform 0.3s ease;
-  scroll-snap-align: center;
-  user-select: none;
-  position: relative;
-}
-
-.right .project-card:hover {
-  transform: scale(1.02);
-}
-
-.right .project-card .icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  color: white;
-}
-
-.right .project-card h3 {
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.right .project-card p {
-  font-size: 14px;
-  color: rgb(180, 180, 180);
-  line-height: 1.6;
-  word-spacing: 0.15em;
-  letter-spacing: 0.02em;
-}
-
-.right .project-card a {
-  color: inherit;
-  text-decoration: underline;
-  display: block;
-  position: relative;
-  z-index: 2;
-}
-
-.right .experience,
-.right .education,
-.right .certifications,
-.right .testimonials {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.right .exp-card,
-.right .edu-card,
-.right .cert-card,
-.right .test-card {
-  background-color: #222;
-  border-radius: 12px;
-  padding: 20px;
-  display: flex;
-  gap: 15px;
-  align-items: flex-start;
-}
-
-.right .exp-card .icon,
-.right .edu-card .icon,
-.right .cert-card .icon,
-.right .test-card .icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  color: white;
-  flex-shrink: 0;
-}
-
-.right .exp-card .details,
-.right .edu-card .details,
-.right .cert-card .details,
-.right .test-card .details {
-  flex: 1;
-}
-
-.right .exp-card h3,
-.right .edu-card h3,
-.right .cert-card h3,
-.right .test-card h3 {
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 5px;
-}
-
-.right .exp-card .meta,
-.right .edu-card .meta,
-.right .cert-card .meta,
-.right .test-card .meta {
-  font-size: 14px;
-  color: rgb(180, 180, 122);
-  margin-bottom: 10px;
-  word-spacing: 0.15em;
-  letter-spacing: 0.02em;
-}
-
-.right .exp-card p,
-.right .edu-card p,
-.right .cert-card p,
-.right .test-card p {
-  font-size: 14px;
-  line-height: 1.6;
-  color: white;
-  word-spacing: 0.15em;
-  letter-spacing: 0.02em;
-}
-
-.right .contact-details {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.right .contact-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 15px;
-  word-spacing: 0.15em;
-  letter-spacing: 0.02em;
-  user-select: none;
-}
-
-.right .contact-item img,
-.right .contact-item svg {
-  width: 18px;
-  height: 18px;
-}
-
-.right .contact-item a {
-  color: white;
-  text-decoration: none;
-  transition: transform 0.2s ease;
-  word-spacing: 0.15em;
-  letter-spacing: 0.02em;
-}
-
-.right .contact-item a:hover {
-  text-decoration: underline;
-  transform: scale(0.99);
-}
-
-.right .footer {
-  font-size: 12px;
-  color: rgb(122, 122, 122);
-  text-align: center;
-  margin-top: 40px;
-  margin-bottom: 60px;
-  word-spacing: 0.15em;
-  letter-spacing: 0.02em;
-}
-
-img.profile {
-  border-radius: 50%;
-  height: 100px;
-  width: 100px;
-  object-fit: cover;
-  user-select: none;
-}
-
-.Information h1 {
-  height: 40px;
-  font-weight: 1000;
-  user-select: none;
-  word-spacing: 0.15em;
-  letter-spacing: 0.02em;
-}
-
-img.verified {
-  width: 20px;
-  vertical-align: middle;
-  margin-left: 5px;
-}
-
-.About,
-.Contact,
-.Skill {
-  margin-top: 20px;
-  word-spacing: 0.15em;
-  letter-spacing: 0.02em;
-}
-
-.About span,
-.Contact span,
-.Skill span {
-  color: rgb(122, 122, 122);
-  font-size: 12px;
-  font-weight: 600;
-  user-select: none;
-  word-spacing: 0.15em;
-  letter-spacing: 0.02em;
-}
-
-.About p,
-.Contact p {
-  max-width: 300px;
-  word-wrap: break-word;
-  line-height: 1.8;
-  font-size: 15px;
-  user-select: none;
-  word-spacing: 0.15em;
-  letter-spacing: 0.02em;
-}
-
-.Skill p {
-  margin-top: 10px;
-  line-height: 1.8;
-}
-
-.Skill p {
-  line-height: 1.1;
-}
-
-.Contact p {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  font-size: 15px;
-  max-width: 300px;
-  color: white;
-}
-
-.Contact .mailid,
-.Contact .website,
-.Contact .phonenumber,
-.Contact .linked_acc {
-  line-height: 0.8;
-  transition: transform 0.2s ease;
-  word-spacing: 0.15em;
-  letter-spacing: 0.02em;
-  user-select: none;
-  max-width: fit-content;
-}
-
-.Contact .mailid:hover,
-.Contact .website:hover,
-.Contact .phonenumber:hover,
-.Contact .linked_acc:hover {
-  transform: scale(0.95);
-}
-
-.Contact img,
-.Contact svg {
-  vertical-align: middle;
-  height: 18px;
-  width: 18px;
-}
-
-.mailid:hover,
-.website:hover,
-.phonenumber:hover,
-.linked_acc:hover {
-  text-decoration: underline;
-}
-
-.linked_acc {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 0;
-}
-
-.skill-list {
-  max-width: 300px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 10px 0;
-}
-
-.skill-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 30px;
-  padding: 6px 12px;
-  background-color: #5f5f5f6b;
-  color: #fff;
-  border-radius: 10px;
-  font-weight: 300;
-  font-size: 14px;
-  user-select: none;
-  word-spacing: 0.15em;
-  letter-spacing: 0.02em;
-  transition: transform 0.2s ease;
-}
-
-.skill-item:hover {
-  background: linear-gradient(135deg, #4fa4ff6b, #a36bff6b);
-  cursor: pointer;
-  transform: scale(1.06);
-}
-
-.lang-list {
-  max-width: 300px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 10px 0;
-}
-
-.lang-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background-color: #222;
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 400;
-  user-select: none;
-  word-spacing: 0.15em;
-  letter-spacing: 0.02em;
-}
-
-.lang-item img {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.socialbox {
-  margin-top: 5px;
-  max-width: 230px;
-  background-color: #222;
-  border-radius: 12px;
-  padding: 10px;
-  display: flex;
-  justify-content: center;
-}
-
-.social_container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
-  width: 100%;
-}
-
-.twitter,
-.thread,
-.instagram,
-.github {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.2s ease;
-}
-
-.twitter a,
-.thread a,
-.instagram a,
-.github a {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  margin: 0;
-  user-select: none;
-}
-
-.twitter img,
-.thread img,
-.instagram img,
-.github img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.twitter:hover,
-.thread:hover,
-.instagram:hover,
-.github:hover {
-  transform: scale(1.2);
-}
-
-.nav-menu {
-  position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: rgba(34, 34, 34, 0.8);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-radius: 30px;
-  padding: 10px 15px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  z-index: 1000;
-  user-select: none;
-  width: auto;
-  max-width: calc(100% - 40px);
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  white-space: nowrap;
-}
-
-.nav-menu a {
-  color: #fff;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 500;
-  padding: 8px 12px;
-  border-radius: 20px;
-  transition: background-color 0.3s ease, color 0.3s ease;
-  white-space: nowrap;
-}
-
-.nav-menu a:hover {
-  background-color: rgba(0, 255, 255, 0.1);
-}
-
-.nav-menu a.active {
-  background-color: rgba(0, 255, 255, 0.151);
-  color: #fff;
-}
-
-.nav-menu.open {
-  display: flex;
-  position: fixed;
-  top: 50px;
-  left: 0;
-  transform: none;
-  background-color: rgba(34, 34, 34, 0.95);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 20px;
-  border-radius: 0 12px 12px 0;
-  z-index: 1000;
-  width: 200px;
-  max-width: none;
-  overflow-x: hidden;
-}
-
-.nav-menu.open a {
-  font-size: 14px;
-  padding: 10px 20px;
-  width: 100%;
-  text-align: left;
-  border-radius: 10px;
-  line-height: 1.6;
-  width: 100%;
-}
-
-.profile-container {
-  position: relative;
-  width: 100px;
-  height: 100px;
-  perspective: 1000px;
-  margin-bottom: 20px;
-  cursor: grab;
-}
-
-.profile-container:active {
-  cursor: grabbing;
-}
-
-.profile-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.3s ease;
-}
-
-.profile-container img.profile {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  backface-visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.profile-container img.profile.active {
-  opacity: 1;
-}
-
-.hamburger {
-  display: none;
-  position: fixed;
-  top: 15px;
-  right: 15px;
-  background: none;
-  border: none;
-  width: 30px;
-  height: 24px;
-  cursor: pointer;
-  z-index: 1100;
-}
-
-.hamburger span {
-  display: block;
-  width: 100%;
-  height: 3px;
-  background-color: #fff;
-  margin: 5px 0;
-  transition: all 0.3s ease;
-}
-
-.hamburger.active span:nth-child(1) {
-  transform: rotate(45deg) translate(5px, 5px);
-}
-
-.hamburger.active span:nth-child(2) {
-  opacity: 0;
-}
-
-.hamburger.active span:nth-child(3) {
-  transform: rotate(-45deg) translate(7px, -7px);
-}
-
-.right::-webkit-scrollbar {
-  width: 8px;
-}
-
-.right::-webkit-scrollbar-track {
-  background: #505050;
-}
-
-.right::-webkit-scrollbar-thumb {
-  background: linear-gradient(#4fa4ff, #a36bff);
-  border-radius: 4px;
-}
-
-/* Ultrawide PCs (>2560px) */
-@media (min-width: 2561px) {
-  aside.left,
-  .right {
-    padding: 60px;
-  }
-
-  .right .intro p {
-    font-size: 18px;
-    max-width: 800px;
-  }
-
-  .right .project-card {
-    width: 250px;
-  }
-
-  .right .project-card .icon {
-    width: 50px;
-    height: 50px;
-    font-size: 24px;
-  }
-
-  .right .project-card h3 {
-    font-size: 18px;
-  }
-
-  .right .project-card p {
-    font-size: 16px;
-  }
-
-  .profile-container {
-    width: 120px;
-    height: 120px;
-  }
-
-  .profile-container img.profile {
-    width: 120px;
-    height: 120px;
-  }
-
-  .Information h1 {
-    font-size: 28px;
-  }
-
-  .socialbox {
-    max-width: 300px;
-    padding: 20px;
-  }
-
-  .social_container {
-    gap: 30px;
-  }
-
-  .twitter a,
-  .thread a,
-  .instagram a,
-  .github a {
-    width: 32px;
-    height: 32px;
-  }
-
-  .twitter img,
-  .thread img,
-  .instagram img,
-  .github img {
-    width: 32px;
-    height: 32px;
-  }
-
-  .nav-menu {
-    padding: 15px 20px;
-    gap: 20px;
-    top: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-    max-width: calc(100% - 80px);
-  }
-
-  .nav-menu a {
-    font-size: 16px;
-    padding: 10px 15px;
-  }
-
-  .nav-menu.open {
-    width: 250px;
-    padding: 25px;
-    top: 60px;
-    left: 0;
-    transform: none;
-    border-radius: 0 12px 12px 0;
-    width: 100%;
-  }
-}
-
-/* Wide PCs (1441px–2560px) */
-@media (min-width: 1441px) and (max-width: 2560px) {
-  aside.left,
-  .right {
-    padding: 30px;
-  }
-
-  .right .intro p {
-    font-size: 16px;
-    max-width: 700px;
-  }
-
-  .right .project-card {
-    width: 220px;
-  }
-
-  .profile-container {
-    width: 110px;
-    height: 110px;
-  }
-
-  .profile-container img.profile {
-    width: 110px;
-    height: 110px;
-  }
-
-  .socialbox {
-    max-width: 260px;
-  }
-
-  .social_container {
-    gap: 25px;
-  }
-
-  .twitter a,
-  .thread a,
-  .instagram a,
-  .github a {
-    width: 28px;
-    height: 28px;
-  }
-
-  .twitter img,
-  .thread img,
-  .instagram img,
-  .github img {
-    width: 28px;
-    height: 28px;
-  }
-
-  .nav-menu {
-    padding: 10px 15px;
-    gap: 15px;
-    top: 25px;
-    left: 50%;
-    transform: translateX(-50%);
-    max-width: calc(100% - 60px);
-  }
-
-  .nav-menu a {
-    font-size: 15px;
-    padding: 8px 12px;
-  }
-
-  .nav-menu.open {
-    width: 220px;
-    padding: 20px;
-    top: 50px;
-    left: 0;
-    transform: none;
-    border-radius: 0 12px 12px 0;
-    width: 100%;
-  }
-}
-
-/* Laptops and Normal PCs (1025px–1440px) */
-@media (min-width: 1025px) and (max-width: 1440px) {
-  aside.left,
-  .right {
-    padding: 30px;
-  }
-
-  .right .intro p {
-    font-size: 15px;
-    max-width: 600px;
-  }
-
-  .right .project-card {
-    width: 180px;
-  }
-
-  .right .project-card .icon {
-    width: 36px;
-    height: 36px;
-    font-size: 18px;
-  }
-
-  .right .project-card h3 {
-    font-size: 15px;
-  }
-
-  .right .project-card p {
-    font-size: 13px;
-  }
-
-  .profile-container {
-    width: 90px;
-    height: 90px;
-  }
-
-  .profile-container img.profile {
-    width: 90px;
-    height: 90px;
-  }
-
-  .Information h1 {
-    font-size: 22px;
-  }
-
-  .socialbox {
-    max-width: 200px;
-    padding: 12px;
-  }
-
-  .social_container {
-    gap: 15px;
-  }
-
-  .twitter a,
-  .thread a,
-  .instagram a,
-  .github a {
-    width: 22px;
-    height: 22px;
-  }
-
-  .twitter img,
-  .thread img,
-  .instagram img,
-  .github img {
-    width: 22px;
-    height: 22px;
-  }
-
-  .nav-menu {
-    padding: 8px 12px;
-    gap: 12px;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    max-width: calc(100% - 60px);
-    flex-wrap: nowrap;
-    overflow-x: auto;
-  }
-
-  .nav-menu a {
-    font-size: 13px;
-    padding: 6px 10px;
-    white-space: nowrap;
-  }
-
-  .nav-menu.open {
-    width: 200px;
-    padding: 15px;
-    top: 50px;
-    left: 0;
-    transform: none;
-    border-radius: 0 12px 12px 0;
-    max-width: none;
-    width: 100;
-  }
-}
-
-/* Tablets (769px–1024px) */
-@media (min-width: 769px) and (max-width: 1024px) {
-  .container {
-    flex-direction: column;
-  }
-
-  aside.left,
-  .right {
-    width: 100vw;
-    min-height: auto;
-    position: static;
-    overflow: visible;
-    padding: 30px;
-  }
-
-  .right {
-    margin-left: 0;
-    padding-top: 20px;
-  }
-
-  .profile-container {
-    width: 80px;
-    height: 80px;
-  }
-
-  .profile-container img.profile {
-    width: 80px;
-    height: 80px;
-  }
-
-  .Information h1 {
-    font-size: 20px;
-  }
-
-  img.verified {
-    width: 16px;
-  }
-
-  .socialbox {
-    max-width: 200px;
-    padding: 12px;
-  }
-
-  .social_container {
-    gap: 15px;
-  }
-
-  .twitter a,
-  .thread a,
-  .instagram a,
-  .github a {
-    width: 20px;
-    height: 20px;
-  }
-
-  .twitter img,
-  .thread img,
-  .instagram img,
-  .github img {
-    width: 20px;
-    height: 20px;
-  }
-
-  .right .projects {
-    flex-direction: row;
-    overflow-x: auto;
-    max-width: 100%;
-    padding: 20px;
-  }
-
-  .right .project-card {
-    width: 160px;
-  }
-
-  .right .project-card .icon {
-    width: 32px;
-    height: 32px;
-    font-size: 16px;
-  }
-
-  .right .project-card h3 {
-    font-size: 14px;
-  }
-
-  .right .project-card p {
-    font-size: 12px;
-  }
-
-  .right .project-card.center {
-    transform: scale(1.05);
-  }
-
-  .nav-menu {
-    display: flex;
-    position: fixed;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: auto;
-    max-width: calc(100% - 40px);
-    padding: 10px 15px;
-    gap: 10px;
-    background-color: rgba(34, 34, 34, 0.8);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    border-radius: 20px;
-    z-index: 1000;
-    overflow-x: auto;
-    white-space: nowrap;
-  }
-
-  .nav-menu a {
-    font-size: 12px;
-    padding: 6px 10px;
-    white-space: nowrap;
-    border-radius: 10px;
-  }
-
-  .nav-menu.open {
-    display: flex;
-    width: 180px;
-    padding: 15px;
-    top: 50px;
-    left: 0;
-    transform: none;
-    flex-direction: column;
-    align-items: flex-start;
-    border-radius: 0 12px 12px 0;
-    max-width: none;
-    overflow-x: hidden;
-    width: 100%;
-  }
-
-  .right .intro p {
-    font-size: 14px;
-    max-width: 100%;
-  }
-
-  .right .exp-card p,
-  .right .edu-card p,
-  .right .cert-card p,
-  .right .test-card p {
-    font-size: 13px;
-  }
-
-  .hamburger {
-    display: none;
-  }
-} 
-
-/* Phones (<768px) */
-@media (max-width: 768px) {
-  html, body {
-    overflow-y: auto;
-    height: auto;
-  }
-
-  .container {
-    flex-direction: column;
-    min-height: auto;
-  }
-
-  aside.left,
-  .right {
-    width: 100vw;
-    min-height: auto;
-    position: static;
-    overflow: visible;
-    padding: 20px;
-  }
-
-  aside.left {
-    padding-bottom: 10px;
-  }
-
-  .right {
-    margin-left: 0;
-    padding-top: 10px;
-  }
-
-  .profile-container {
-    width: 70px;
-    height: 70px;
-  }
-
-  .profile-container img.profile {
-    width: 70px;
-    height: 70px;
-  }
-
-  .Information h1 {
-    font-size: 18px;
-  }
-
-  img.verified {
-    width: 14px;
-  }
-
-  .About p,
-  .Contact p {
-    font-size: 14px;
-    max-width: 100%;
-  }
-
-  .skill-list,
-  .lang-list {
-    max-width: 100%;
-  }
-
-  .skill-item,
-  .lang-item {
-    font-size: 13px;
-    padding: 5px 10px;
-  }
-
-  .socialbox {
-    max-width: 180px;
-    padding: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .social_container {
-    gap: 12px;
-    height: auto;
-  }
-
-  .twitter a,
-  .thread a,
-  .instagram a,
-  .github a {
-    width: 18px;
-    height: 18px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .twitter img,
-  .thread img,
-  .instagram img,
-  .github img {
-    width: 18px;
-    height: 18px;
-  }
-
-  .right .projects {
-    flex-direction: row;
-    overflow-x: auto;
-    max-width: 100%;
-    padding: 15px;
-  }
-
-  .right .project-card {
-    width: 140px;
-  }
-
-  .right .project-card .icon {
-    width: 30px;
-    height: 30px;
-    font-size: 14px;
-  }
-
-  .right .project-card h3 {
-    font-size: 13px;
-  }
-
-  .right .project-card p {
-    font-size: 11px;
-  }
-
-  .right .project-card.center {
-    transform: scale(1.05);
-  }
-
-  .hamburger {
-    display: block;
-  }
-
-  .nav-menu {
-    display: none;
-    position: fixed;
-    top: 50px;
-    left: 0;
-    width: 160px;
-    background-color: rgba(34, 34, 34, 0.95);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 15px;
-    border-radius: 0 12px 12px 0;
-    z-index: 1000;
-    max-width: none;
-    overflow-x: hidden;
-  }
-
-  .nav-menu.open {
-    display: flex;
-    left: 0;
-    transform: none;
-    border-radius: 0 12px 12px 0;
-    width: 100%;
-  }
-
-  .nav-menu a {
-    font-size: 13px;
-    padding: 8px 15px;
-    width: 100%;
-    text-align: left;
-    border-radius: 10px;
-    line-height: 1.6;
-  }
-
-  .right .intro p {
-    font-size: 13px;
-    max-width: 100%;
-  }
-
-  .right .exp-card p,
-  .right .edu-card p,
-  .right .cert-card p,
-  .right .test-card p {
-    font-size: 12px;
-  }
-
-  .right .exp-card .icon,
-  .right .edu-card .icon,
-  .right .cert-card .icon,
-  .right .test-card .icon {
-    width: 32px;
-    height: 32px;
-    font-size: 16px;
-  }
-
-  .right .contact-item {
-    font-size: 13px;
-  }
-
-  .right .contact-item img,
-  .right .contact-item svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  .right .footer {
-    font-size: 11px;
-    margin-bottom: 40px;
-  }
-}
-
-/* Small Phones (<480px) */
-@media (max-width: 480px) {
-  aside.left,
-  .right {
-    padding: 15px;
-  }
-
-  .profile-container {
-    width: 60px;
-    height: 60px;
-  }
-
-  .profile-container img.profile {
-    width: 60px;
-    height: 60px;
-  }
-
-  .Information h1 {
-    font-size: 16px;
-  }
-
-  img.verified {
-    width: 12px;
-  }
-
-  .About p,
-  .Contact p {
-    font-size: 13px;
-  }
-
-  .skill-list,
-  .lang-list {
-    gap: 10px;
-  }
-
-  .skill-item,
-  .lang-item {
-    font-size: 12px;
-    padding: 4px 8px;
-  }
-
-  .socialbox {
-    max-width: 150px;
-    padding: 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 7px;
-  }
-
-  .social_container {
-    gap: 10px;
-    height: auto;
-  }
-
-  .social_container a {
-    align-items: center;
-  }
-
-  .twitter a,
-  .thread a,
-  .instagram a,
-  .github a {
-    width: 16px;
-    height: 16px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .twitter img,
-  .thread img,
-  .instagram img,
-  .github img {
-    width: 16px;
-    height: 16px;
-  }
-
-  .right .projects {
-    padding: 10px;
-  }
-
-  .right .project-card {
-    width: 120px;
-  }
-
-  .right .project-card .icon {
-    width: 28px;
-    height: 28px;
-    font-size: 13px;
-  }
-
-  .right .project-card h3 {
-    width: 28px;
-    height: 28px;
-    font-size: 13px;
-  }
-
-  .right .project-card p {
-    font-size: 10px;
-  }
-
-  .nav-menu {
-    display: none;
-    position: fixed;
-    top: 50px;
-    left: 0;
-    width: 140px;
-    padding: 10px;
-    max-width: none;
-    overflow-x: hidden;
-  }
-
-  .nav-menu a {
-    font-size: 12px;
-    padding: 6px 12px;
-  }
-
-  .nav-menu.open {
-    display: flex;
-    left: 0;
-    transform: none;
-    border-radius: 0 12px 12px 0;
-    width: 100%;
-  }
-
-  .right .intro p {
-    font-size: 12px;
-  }
-
-  .right .exp-card p,
-  .right .edu-card p,
-  .right .cert-card p,
-  .right .test-card p {
-    font-size: 11px;
-  }
-
-  .right .exp-card .icon,
-  .right .edu-card .icon,
-  .right .cert-card .icon,
-  .right .test-card .icon {
-    width: 28px;
-    height: 28px;
-    font-size: 14px;
-  }
-
-  .right .contact-item {
-    font-size: 12px;
-  }
-
-  .right .contact-item img,
-  .right .contact-item svg {
-    width: 14px;
-    height: 14px;
-  }
-
-  .hamburger {
-    top: 10px;
-    right: 10px;
-    width: 24px;
-    height: 20px;
-  }
-
-  .hamburger span {
-    height: 2px;
-    margin: 4px 0;
-  }
-}
-</style>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      word-spacing: 0.15em;
+    }
+
+    html,
+    body {
+      font-family: Inter, sans-serif;
+      background-color: #000;
+      color: white;
+      min-height: 100%;
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+      width: 100vw;
+    }
+
+    aside.left {
+      width: 50vw;
+      min-height: 100vh;
+      padding: 40px;
+      background-color: #000;
+      overflow: hidden;
+      position: fixed;
+      left: 0;
+      top: 0;
+    }
+
+    .right {
+      width: 50vw;
+      min-height: 100vh;
+      overflow-y: auto;
+      margin-left: 50vw;
+      background-color: #000;
+      padding: 40px;
+      color: white;
+      position: relative;
+    }
+
+    .right section {
+      margin-bottom: 40px;
+    }
+
+    .right h2 {
+      padding-top: 80px;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgb(122, 122, 122);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .right .intro p {
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 600px;
+      margin-bottom: 15px;
+      word-spacing: 0.15em;
+      letter-spacing: 0.02em;
+    }
+
+    .right .projects {
+      display: flex;
+      flex-direction: row;
+      overflow-x: auto;
+      overflow-y: hidden;
+      gap: 20px;
+      padding-bottom: 10px;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      scroll-snap-type: x proximity;
+      padding: 20px 40px;
+      -webkit-user-drag: none;
+    }
+
+    .right .projects .project-container {
+      display: flex;
+      flex-direction: row;
+      gap: 20px;
+      flex-wrap: nowrap;
+    }
+
+    .right .projects::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .right .projects::-webkit-scrollbar-track {
+      background: #505050;
+    }
+
+    .right .projects::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, #4fa4ff, #a36bff);
+      border-radius: 4px;
+    }
+
+    .right .project-card {
+      background-color: #222;
+      border-radius: 12px;
+      padding: 20px;
+      width: 200px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.3s ease;
+      scroll-snap-align: center;
+      user-select: none;
+      position: relative;
+    }
+
+    .right .project-card:hover {
+      transform: scale(1.02);
+    }
+
+    .right .project-card .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: white;
+    }
+
+    .right .project-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .right .project-card p {
+      font-size: 14px;
+      color: rgb(180, 180, 180);
+      line-height: 1.6;
+      word-spacing: 0.15em;
+      letter-spacing: 0.02em;
+    }
+
+    .right .project-card a {
+      color: inherit;
+      text-decoration: underline;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+
+    .right .experience,
+    .right .education,
+    .right .certifications,
+    .right .testimonials {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .right .exp-card,
+    .right .edu-card,
+    .right .cert-card,
+    .right .test-card {
+      background-color: #222;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+    }
+
+    .right .exp-card .icon,
+    .right .edu-card .icon,
+    .right .cert-card .icon,
+    .right .test-card .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .right .exp-card .details,
+    .right .edu-card .details,
+    .right .cert-card .details,
+    .right .test-card .details {
+      flex: 1;
+    }
+
+    .right .exp-card h3,
+    .right .edu-card h3,
+    .right .cert-card h3,
+    .right .test-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .right .exp-card .meta,
+    .right .edu-card .meta,
+    .right .cert-card .meta,
+    .right .test-card .meta {
+      font-size: 14px;
+      color: rgb(180, 180, 122);
+      margin-bottom: 10px;
+      word-spacing: 0.15em;
+      letter-spacing: 0.02em;
+    }
+
+    .right .exp-card p,
+    .right .edu-card p,
+    .right .cert-card p,
+    .right .test-card p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: white;
+      word-spacing: 0.15em;
+      letter-spacing: 0.02em;
+    }
+
+    .right .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .right .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      word-spacing: 0.15em;
+      letter-spacing: 0.02em;
+      user-select: none;
+    }
+
+    .right .contact-item img,
+    .right .contact-item svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .right .contact-item a {
+      color: white;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+      word-spacing: 0.15em;
+      letter-spacing: 0.02em;
+    }
+
+    .right .contact-item a:hover {
+      text-decoration: underline;
+      transform: scale(0.99);
+    }
+
+    .right .footer {
+      font-size: 12px;
+      color: rgb(122, 122, 122);
+      text-align: center;
+      margin-top: 40px;
+      margin-bottom: 60px;
+      word-spacing: 0.15em;
+      letter-spacing: 0.02em;
+    }
+
+    img.profile {
+      border-radius: 50%;
+      height: 100px;
+      width: 100px;
+      object-fit: cover;
+      user-select: none;
+    }
+
+    .Information h1 {
+      height: 40px;
+      font-weight: 1000;
+      user-select: none;
+      word-spacing: 0.15em;
+      letter-spacing: 0.02em;
+    }
+
+    img.verified {
+      width: 20px;
+      vertical-align: middle;
+      margin-left: 5px;
+    }
+
+    .About,
+    .Contact,
+    .Skill {
+      margin-top: 20px;
+      word-spacing: 0.15em;
+      letter-spacing: 0.02em;
+    }
+
+    .About span,
+    .Contact span,
+    .Skill span {
+      color: rgb(122, 122, 122);
+      font-size: 12px;
+      font-weight: 600;
+      user-select: none;
+      word-spacing: 0.15em;
+      letter-spacing: 0.02em;
+    }
+
+    .About p,
+    .Contact p {
+      max-width: 300px;
+      word-wrap: break-word;
+      line-height: 1.8;
+      font-size: 15px;
+      user-select: none;
+      word-spacing: 0.15em;
+      letter-spacing: 0.02em;
+    }
+
+    .Skill p {
+      margin-top: 10px;
+      line-height: 1.8;
+    }
+
+    .Skill p {
+      line-height: 1.1;
+    }
+
+    .Contact p {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 15px;
+      max-width: 300px;
+      color: white;
+    }
+
+    .Contact .mailid,
+    .Contact .website,
+    .Contact .phonenumber,
+    .Contact .linked_acc {
+      line-height: 0.8;
+      transition: transform 0.2s ease;
+      word-spacing: 0.15em;
+      letter-spacing: 0.02em;
+      user-select: none;
+      max-width: fit-content;
+    }
+
+    .Contact .mailid:hover,
+    .Contact .website:hover,
+    .Contact .phonenumber:hover,
+    .Contact .linked_acc:hover {
+      transform: scale(0.95);
+    }
+
+    .Contact img,
+    .Contact svg {
+      vertical-align: middle;
+      height: 18px;
+      width: 18px;
+    }
+
+    .mailid:hover,
+    .website:hover,
+    .phonenumber:hover,
+    .linked_acc:hover {
+      text-decoration: underline;
+    }
+
+    .linked_acc {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 0;
+    }
+
+    .skill-list {
+      max-width: 300px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 0;
+    }
+
+    .skill-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      padding: 6px 12px;
+      background-color: #5f5f5f6b;
+      color: #fff;
+      border-radius: 10px;
+      font-weight: 300;
+      font-size: 14px;
+      user-select: none;
+      word-spacing: 0.15em;
+      letter-spacing: 0.02em;
+      transition: transform 0.2s ease;
+    }
+
+    .skill-item:hover {
+      background: linear-gradient(135deg, #4fa4ff6b, #a36bff6b);
+      cursor: pointer;
+      transform: scale(1.06);
+    }
+
+    .lang-list {
+      max-width: 300px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 0;
+    }
+
+    .lang-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #222;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 400;
+      user-select: none;
+      word-spacing: 0.15em;
+      letter-spacing: 0.02em;
+    }
+
+    .lang-item img {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .socialbox {
+      margin-top: 5px;
+      max-width: 230px;
+      background-color: #222;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .social_container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .twitter,
+    .thread,
+    .instagram,
+    .github {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .twitter a,
+    .thread a,
+    .instagram a,
+    .github a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      margin: 0;
+      user-select: none;
+    }
+
+    .twitter img,
+    .thread img,
+    .instagram img,
+    .github img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .twitter:hover,
+    .thread:hover,
+    .instagram:hover,
+    .github:hover {
+      transform: scale(1.2);
+    }
+
+    .nav-menu {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: rgba(34, 34, 34, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 30px;
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      z-index: 1000;
+      user-select: none;
+      width: auto;
+      max-width: calc(100% - 40px);
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .nav-menu a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 20px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .nav-menu a:hover {
+      background-color: rgba(0, 255, 255, 0.1);
+    }
+
+    .nav-menu a.active {
+      background-color: rgba(0, 255, 255, 0.151);
+      color: #fff;
+    }
+
+    .nav-menu.open {
+      display: flex;
+      position: fixed;
+      top: 50px;
+      left: 0;
+      transform: none;
+      background-color: rgba(34, 34, 34, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 20px;
+      border-radius: 0 12px 12px 0;
+      z-index: 1000;
+      width: 200px;
+      max-width: none;
+      overflow-x: hidden;
+    }
+
+    .nav-menu.open a {
+      font-size: 14px;
+      padding: 10px 20px;
+      width: 100%;
+      text-align: left;
+      border-radius: 10px;
+      line-height: 1.6;
+      width: 100%;
+    }
+
+    .profile-container {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      perspective: 1000px;
+      margin-bottom: 20px;
+      cursor: grab;
+    }
+
+    .profile-container:active {
+      cursor: grabbing;
+    }
+
+    .profile-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.3s ease;
+    }
+
+    .profile-container img.profile {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      backface-visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .profile-container img.profile.active {
+      opacity: 1;
+    }
+
+    .hamburger {
+      display: none;
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      background: none;
+      border: none;
+      width: 30px;
+      height: 24px;
+      cursor: pointer;
+      z-index: 1100;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 100%;
+      height: 3px;
+      background-color: #fff;
+      margin: 5px 0;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -7px);
+    }
+
+    .right::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .right::-webkit-scrollbar-track {
+      background: #505050;
+    }
+
+    .right::-webkit-scrollbar-thumb {
+      background: linear-gradient(#4fa4ff, #a36bff);
+      border-radius: 4px;
+    }
+
+    /* Ultrawide PCs (>2560px) */
+    @media (min-width: 2561px) {
+
+      aside.left,
+      .right {
+        padding: 60px;
+      }
+
+      .right .intro p {
+        font-size: 18px;
+        max-width: 800px;
+      }
+
+      .right .project-card {
+        width: 250px;
+      }
+
+      .right .project-card .icon {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+      }
+
+      .right .project-card h3 {
+        font-size: 18px;
+      }
+
+      .right .project-card p {
+        font-size: 16px;
+      }
+
+      .profile-container {
+        width: 120px;
+        height: 120px;
+      }
+
+      .profile-container img.profile {
+        width: 120px;
+        height: 120px;
+      }
+
+      .Information h1 {
+        font-size: 28px;
+      }
+
+      .socialbox {
+        max-width: 300px;
+        padding: 20px;
+      }
+
+      .social_container {
+        gap: 30px;
+      }
+
+      .twitter a,
+      .thread a,
+      .instagram a,
+      .github a {
+        width: 32px;
+        height: 32px;
+      }
+
+      .twitter img,
+      .thread img,
+      .instagram img,
+      .github img {
+        width: 32px;
+        height: 32px;
+      }
+
+      .nav-menu {
+        padding: 15px 20px;
+        gap: 20px;
+        top: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: calc(100% - 80px);
+      }
+
+      .nav-menu a {
+        font-size: 16px;
+        padding: 10px 15px;
+      }
+
+      .nav-menu.open {
+        width: 250px;
+        padding: 25px;
+        top: 60px;
+        left: 0;
+        transform: none;
+        border-radius: 0 12px 12px 0;
+        width: 100%;
+      }
+    }
+
+    /* Wide PCs (1441px–2560px) */
+    @media (min-width: 1441px) and (max-width: 2560px) {
+
+      aside.left,
+      .right {
+        padding: 30px;
+      }
+
+      .right .intro p {
+        font-size: 16px;
+        max-width: 700px;
+      }
+
+      .right .project-card {
+        width: 220px;
+      }
+
+      .profile-container {
+        width: 110px;
+        height: 110px;
+      }
+
+      .profile-container img.profile {
+        width: 110px;
+        height: 110px;
+      }
+
+      .socialbox {
+        max-width: 260px;
+      }
+
+      .social_container {
+        gap: 25px;
+      }
+
+      .twitter a,
+      .thread a,
+      .instagram a,
+      .github a {
+        width: 28px;
+        height: 28px;
+      }
+
+      .twitter img,
+      .thread img,
+      .instagram img,
+      .github img {
+        width: 28px;
+        height: 28px;
+      }
+
+      .nav-menu {
+        padding: 10px 15px;
+        gap: 15px;
+        top: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: calc(100% - 60px);
+      }
+
+      .nav-menu a {
+        font-size: 15px;
+        padding: 8px 12px;
+      }
+
+      .nav-menu.open {
+        width: 220px;
+        padding: 20px;
+        top: 50px;
+        left: 0;
+        transform: none;
+        border-radius: 0 12px 12px 0;
+        width: 100%;
+      }
+    }
+
+    /* Laptops and Normal PCs (1025px–1440px) */
+    @media (min-width: 1025px) and (max-width: 1440px) {
+
+      aside.left,
+      .right {
+        padding: 30px;
+      }
+
+      .right .intro p {
+        font-size: 15px;
+        max-width: 600px;
+      }
+
+      .right .project-card {
+        width: 180px;
+      }
+
+      .right .project-card .icon {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+      }
+
+      .right .project-card h3 {
+        font-size: 15px;
+      }
+
+      .right .project-card p {
+        font-size: 13px;
+      }
+
+      .profile-container {
+        width: 90px;
+        height: 90px;
+      }
+
+      .profile-container img.profile {
+        width: 90px;
+        height: 90px;
+      }
+
+      .Information h1 {
+        font-size: 22px;
+      }
+
+      .socialbox {
+        max-width: 200px;
+        padding: 12px;
+      }
+
+      .social_container {
+        gap: 15px;
+      }
+
+      .twitter a,
+      .thread a,
+      .instagram a,
+      .github a {
+        width: 22px;
+        height: 22px;
+      }
+
+      .twitter img,
+      .thread img,
+      .instagram img,
+      .github img {
+        width: 22px;
+        height: 22px;
+      }
+
+      .nav-menu {
+        padding: 8px 12px;
+        gap: 12px;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: calc(100% - 60px);
+        flex-wrap: nowrap;
+        overflow-x: auto;
+      }
+
+      .nav-menu a {
+        font-size: 13px;
+        padding: 6px 10px;
+        white-space: nowrap;
+      }
+
+      .nav-menu.open {
+        width: 200px;
+        padding: 15px;
+        top: 50px;
+        left: 0;
+        transform: none;
+        border-radius: 0 12px 12px 0;
+        max-width: none;
+        width: 100;
+      }
+    }
+
+    /* Tablets (769px–1024px) */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .container {
+        flex-direction: column;
+      }
+
+      aside.left,
+      .right {
+        width: 100vw;
+        min-height: auto;
+        position: static;
+        overflow: visible;
+        padding: 30px;
+      }
+
+      .right {
+        margin-left: 0;
+        padding-top: 20px;
+      }
+
+      .profile-container {
+        width: 80px;
+        height: 80px;
+      }
+
+      .profile-container img.profile {
+        width: 80px;
+        height: 80px;
+      }
+
+      .Information h1 {
+        font-size: 20px;
+      }
+
+      img.verified {
+        width: 16px;
+      }
+
+      .socialbox {
+        max-width: 200px;
+        padding: 12px;
+      }
+
+      .social_container {
+        gap: 15px;
+      }
+
+      .twitter a,
+      .thread a,
+      .instagram a,
+      .github a {
+        width: 20px;
+        height: 20px;
+      }
+
+      .twitter img,
+      .thread img,
+      .instagram img,
+      .github img {
+        width: 20px;
+        height: 20px;
+      }
+
+      .right .projects {
+        flex-direction: row;
+        overflow-x: auto;
+        max-width: 100%;
+        padding: 20px;
+      }
+
+      .right .project-card {
+        width: 160px;
+      }
+
+      .right .project-card .icon {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+      }
+
+      .right .project-card h3 {
+        font-size: 14px;
+      }
+
+      .right .project-card p {
+        font-size: 12px;
+      }
+
+      .right .project-card.center {
+        transform: scale(1.05);
+      }
+
+      .nav-menu {
+        display: flex;
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: auto;
+        max-width: calc(100% - 40px);
+        padding: 10px 15px;
+        gap: 10px;
+        background-color: rgba(34, 34, 34, 0.8);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        border-radius: 20px;
+        z-index: 1000;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .nav-menu a {
+        font-size: 12px;
+        padding: 6px 10px;
+        white-space: nowrap;
+        border-radius: 10px;
+      }
+
+      .nav-menu.open {
+        display: flex;
+        width: 180px;
+        padding: 15px;
+        top: 50px;
+        left: 0;
+        transform: none;
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 0 12px 12px 0;
+        max-width: none;
+        overflow-x: hidden;
+        width: 100%;
+      }
+
+      .right .intro p {
+        font-size: 14px;
+        max-width: 100%;
+      }
+
+      .right .exp-card p,
+      .right .edu-card p,
+      .right .cert-card p,
+      .right .test-card p {
+        font-size: 13px;
+      }
+
+      .hamburger {
+        display: none;
+      }
+    }
+
+    /* Phones (<768px) */
+    @media (max-width: 768px) {
+
+      html,
+      body {
+        overflow-y: auto;
+        height: auto;
+      }
+
+      .container {
+        flex-direction: column;
+        min-height: auto;
+      }
+
+      aside.left,
+      .right {
+        width: 100vw;
+        min-height: auto;
+        position: static;
+        overflow: visible;
+        padding: 20px;
+      }
+
+      aside.left {
+        padding-bottom: 10px;
+      }
+
+      .right {
+        margin-left: 0;
+        padding-top: 10px;
+      }
+
+      .profile-container {
+        width: 70px;
+        height: 70px;
+      }
+
+      .profile-container img.profile {
+        width: 70px;
+        height: 70px;
+      }
+
+      .Information h1 {
+        font-size: 18px;
+      }
+
+      img.verified {
+        width: 14px;
+      }
+
+      .About p,
+      .Contact p {
+        font-size: 14px;
+        max-width: 100%;
+      }
+
+      .skill-list,
+      .lang-list {
+        max-width: 100%;
+      }
+
+      .skill-item,
+      .lang-item {
+        font-size: 13px;
+        padding: 5px 10px;
+      }
+
+      .socialbox {
+        max-width: 180px;
+        padding: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .social_container {
+        gap: 12px;
+        height: auto;
+      }
+
+      .twitter a,
+      .thread a,
+      .instagram a,
+      .github a {
+        width: 18px;
+        height: 18px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .twitter img,
+      .thread img,
+      .instagram img,
+      .github img {
+        width: 18px;
+        height: 18px;
+      }
+
+      .right .projects {
+        flex-direction: row;
+        overflow-x: auto;
+        max-width: 100%;
+        padding: 15px;
+      }
+
+      .right .project-card {
+        width: 140px;
+      }
+
+      .right .project-card .icon {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+      }
+
+      .right .project-card h3 {
+        font-size: 13px;
+      }
+
+      .right .project-card p {
+        font-size: 11px;
+      }
+
+      .right .project-card.center {
+        transform: scale(1.05);
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .nav-menu {
+        display: none;
+        position: fixed;
+        top: 50px;
+        left: 0;
+        width: 160px;
+        background-color: rgba(34, 34, 34, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+        border-radius: 0 12px 12px 0;
+        z-index: 1000;
+        max-width: none;
+        overflow-x: hidden;
+      }
+
+      .nav-menu.open {
+        display: flex;
+        left: 0;
+        transform: none;
+        border-radius: 0 12px 12px 0;
+        width: 100%;
+      }
+
+      .nav-menu a {
+        font-size: 13px;
+        padding: 8px 15px;
+        width: 100%;
+        text-align: left;
+        border-radius: 10px;
+        line-height: 1.6;
+      }
+
+      .right .intro p {
+        font-size: 13px;
+        max-width: 100%;
+      }
+
+      .right .exp-card p,
+      .right .edu-card p,
+      .right .cert-card p,
+      .right .test-card p {
+        font-size: 12px;
+      }
+
+      .right .exp-card .icon,
+      .right .edu-card .icon,
+      .right .cert-card .icon,
+      .right .test-card .icon {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+      }
+
+      .right .contact-item {
+        font-size: 13px;
+      }
+
+      .right .contact-item img,
+      .right .contact-item svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .right .footer {
+        font-size: 11px;
+        margin-bottom: 40px;
+      }
+    }
+
+    /* Small Phones (<480px) */
+    @media (max-width: 480px) {
+
+      aside.left,
+      .right {
+        padding: 15px;
+      }
+
+      .profile-container {
+        width: 60px;
+        height: 60px;
+      }
+
+      .profile-container img.profile {
+        width: 60px;
+        height: 60px;
+      }
+
+      .Information h1 {
+        font-size: 16px;
+      }
+
+      img.verified {
+        width: 12px;
+      }
+
+      .About p,
+      .Contact p {
+        font-size: 13px;
+      }
+
+      .skill-list,
+      .lang-list {
+        gap: 10px;
+      }
+
+      .skill-item,
+      .lang-item {
+        font-size: 12px;
+        padding: 4px 8px;
+      }
+
+      .socialbox {
+        max-width: 150px;
+        padding: 8px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 7px;
+      }
+
+      .social_container {
+        gap: 10px;
+        height: auto;
+      }
+
+      .social_container a {
+        align-items: center;
+      }
+
+      .twitter a,
+      .thread a,
+      .instagram a,
+      .github a {
+        width: 16px;
+        height: 16px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .twitter img,
+      .thread img,
+      .instagram img,
+      .github img {
+        width: 16px;
+        height: 16px;
+      }
+
+      .right .projects {
+        padding: 10px;
+      }
+
+      .right .project-card {
+        width: 120px;
+      }
+
+      .right .project-card .icon {
+        width: 28px;
+        height: 28px;
+        font-size: 13px;
+      }
+
+      .right .project-card h3 {
+        width: 28px;
+        height: 28px;
+        font-size: 13px;
+      }
+
+      .right .project-card p {
+        font-size: 10px;
+      }
+
+      .nav-menu {
+        display: none;
+        position: fixed;
+        top: 50px;
+        left: 0;
+        width: 140px;
+        padding: 10px;
+        max-width: none;
+        overflow-x: hidden;
+      }
+
+      .nav-menu a {
+        font-size: 12px;
+        padding: 6px 12px;
+      }
+
+      .nav-menu.open {
+        display: flex;
+        left: 0;
+        transform: none;
+        border-radius: 0 12px 12px 0;
+        width: 100%;
+      }
+
+      .right .intro p {
+        font-size: 12px;
+      }
+
+      .right .exp-card p,
+      .right .edu-card p,
+      .right .cert-card p,
+      .right .test-card p {
+        font-size: 11px;
+      }
+
+      .right .exp-card .icon,
+      .right .edu-card .icon,
+      .right .cert-card .icon,
+      .right .test-card .icon {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+      }
+
+      .right .contact-item {
+        font-size: 12px;
+      }
+
+      .right .contact-item img,
+      .right .contact-item svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .hamburger {
+        top: 10px;
+        right: 10px;
+        width: 24px;
+        height: 20px;
+      }
+
+      .hamburger span {
+        height: 2px;
+        margin: 4px 0;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -1476,36 +1484,42 @@ img.verified {
       <div class="Information">
         <div class="profile-container">
           <div class="profile-inner">
-            <img src="SRC/profile.jpg" alt="Profile 1" class="profile active" draggable="false"/>
-            <img src="SRC/Ellipse 2.jpg" alt="Profile 2" class="profile" draggable="false"/>
-            <img src="SRC/Ellipse 2.jpg" alt="Profile 3" class="profile" draggable="false"/>
+            <img src="SRC/profile.jpg" alt="Profile 1" class="profile active" draggable="false" />
+            <img src="SRC/Ellipse 2.jpg" alt="Profile 2" class="profile" draggable="false" />
+            <img src="SRC/Ellipse 2.jpg" alt="Profile 3" class="profile" draggable="false" />
           </div>
         </div>
         <h1>
           Maulik Darji
-          <img src="SRC/google-verified-1.svg" alt="Verified Badge" class="verified" draggable="false"/>
+          <img src="SRC/google-verified-1.svg" alt="Verified Badge" class="verified" draggable="false" />
         </h1>
         <p><span style="color: rgb(122, 122, 122);">he/him</span></p>
       </div>
 
       <div class="About">
         <p><span>ABOUT</span></p>
-        <p>Ahmedabad based full-stack Developer with 1 year of experience in building web and mobile apps.</p>
+        <p>Ahmedabad-based full-stack developer and early-stage founder building AI-powered products and creator
+          platforms.
+          Currently working on BharatCast, a platform focused on monetizing AI-generated content.<br>
+          I enjoy turning raw ideas into working MVPs, experimenting fast, and shipping real products.
+          Strong focus on frontend, product UX, and rapid prototyping with basic backend integration.</p>
       </div>
 
       <div class="Contact">
         <p><span>CONTACT</span></p>
         <div class="mailid" style="margin-top:10px;">
-        <img src="SRC/mail.svg" alt="Mail Icon" class="mail_icon" />
-        <a href="mailto:maulik.darji2005@gmail.com" style="color: white; text-decoration: none; word-spacing: 0.05em;">
-          maulik.darji2005@gmail.com
-        </a>
-      </div>
+          <img src="SRC/mail.svg" alt="Mail Icon" class="mail_icon" />
+          <a href="mailto:maulik.darji2005@gmail.com"
+            style="color: white; text-decoration: none; word-spacing: 0.05em;">
+            maulik.darji2005@gmail.com
+          </a>
+        </div>
 
 
         <div class="linked_acc" style="margin-top:10px;">
           <img src="SRC/finallinkedin.svg" alt="LinkedIn Icon" />
-          <a href="https://linkedin.com/in/maulikdarji" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: none; word-spacing: 0.05em;">
+          <a href="https://linkedin.com/in/maulikdarji" target="_blank" rel="noopener noreferrer"
+            style="color: white; text-decoration: none; word-spacing: 0.05em;">
             Maulik Darji
           </a>
         </div>
@@ -1535,7 +1549,7 @@ img.verified {
             Gujarati
           </div>
           <div class="lang-item">
-            <img src="SRC/circle-flags-2.7.0/flags/in.svg" alt="Hindi Flag" draggable="false"/>
+            <img src="SRC/circle-flags-2.7.0/flags/in.svg" alt="Hindi Flag" draggable="false" />
             Hindi
           </div>
         </div>
@@ -1544,23 +1558,27 @@ img.verified {
       <div class="socialbox">
         <div class="social_container">
           <div class="twitter">
-            <a href="https://x.com/MaulikDarj31067" target="_blank" rel="noopener noreferrer" aria-label="Twitter Profile">
-              <img src="social handles/x-2 1.svg" alt="Twitter Icon" draggable="false"/>
+            <a href="https://x.com/MaulikDarj31067" target="_blank" rel="noopener noreferrer"
+              aria-label="Twitter Profile">
+              <img src="social handles/x-2 1.svg" alt="Twitter Icon" draggable="false" />
             </a>
           </div>
           <div class="thread">
-            <a href="https://www.threads.com/@maulik_darji_here" target="_blank" rel="noopener noreferrer" aria-label="Threads Profile">
-              <img src="social handles/threads-1.svg" alt="Threads Icon" draggable="false"/>
+            <a href="https://www.threads.com/@maulik_darji_here" target="_blank" rel="noopener noreferrer"
+              aria-label="Threads Profile">
+              <img src="social handles/threads-1.svg" alt="Threads Icon" draggable="false" />
             </a>
           </div>
           <div class="instagram">
-            <a href="https://www.instagram.com/maulik_darji_here/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Profile">
-              <img src="social handles/instagram-2016-5.svg" alt="Instagram Icon" draggable="false"/>
+            <a href="https://www.instagram.com/maulik_darji_here/" target="_blank" rel="noopener noreferrer"
+              aria-label="Instagram Profile">
+              <img src="social handles/instagram-2016-5.svg" alt="Instagram Icon" draggable="false" />
             </a>
           </div>
           <div class="github">
-            <a href="https://github.com/Maulik-darji" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
-              <img src="SRC/finalgithub.svg" alt="GitHub Icon" draggable="false"/>
+            <a href="https://github.com/Maulik-darji" target="_blank" rel="noopener noreferrer"
+              aria-label="GitHub Profile">
+              <img src="SRC/finalgithub.svg" alt="GitHub Icon" draggable="false" />
             </a>
           </div>
         </div>
@@ -1569,113 +1587,125 @@ img.verified {
 
     <!-- RIGHT SECTION (Will Stack on Phones) -->
     <div class="right">
-      <section class="intro" id="intro" >
+      <section class="intro" id="intro">
         <h2>Intro</h2>
-        <p>I’m Maulik Darji, a full-stack software engineer from Ahmedabad, India. My expertise lies in developing innovative and user-focused products for both web and mobile platforms, where I emphasize intuitive design and robust functionality.</p>
+        <p>I’m Maulik Darji, I made this webistite to showcase some of the project Which I have worked on that.<br> I
+          love Physics and AI.
+        </p>
       </section>
 
       <section class="projects" id="projects">
         <h2>Projects</h2>
+
+        <div class="project-card">
+          <div class="icon" style="background-color:#fca5a5;"></div>
+          <h3>
+            <a href="https://bharatcastat.web.app/" target="_blank" rel="noopener noreferrer">
+              BharatCast
+            </a>
+          </h3>
+          <p>Video Platform • Next.js • AI</p>
+        </div>
+
+
         <div class="project-container">
           <div class="project-card">
-  <div class="icon" style="background-color:#6ee7b7;"></div>
-  <h3>
-    <a href="https://basicaly.xyz/social" target="_blank" rel="noopener noreferrer">
-      Basicaly
-    </a>
-  </h3>
-  <p>Full Stack Web App • React • Firebase</p>
-</div>
+            <div class="icon" style="background-color:#6ee7b7;"></div>
+            <h3>
+              <a href="https://basicaly.xyz/social" target="_blank" rel="noopener noreferrer">
+                Basicaly
+              </a>
+            </h3>
+            <p>Full Stack Web App • React • Firebase</p>
+          </div>
 
-<div class="project-card">
-  <div class="icon" style="background-color:#fca5a5;"></div>
-  <h3>
-    <a href="https://bharatcast-1.web.app/" target="_blank" rel="noopener noreferrer">
-      BharatCast
-    </a>
-  </h3>
-  <p>Video Platform • Next.js • AI</p>
-</div>
 
-<div class="project-card">
-  <div class="icon" style="background-color:#fde68a;"></div>
-  <h3>
-    <a href="https://digital-yeti-469507-v1.web.app/" target="_blank" rel="noopener noreferrer">
-      Khushtara Consulting
-    </a>
-  </h3>
-  <p>Financial Platform • React • Firebase</p>
-</div>
 
-<div class="project-card">
-  <div class="icon" style="background-color:#c4b5fd;"></div>
-  <h3>
-    <a href="https://maulik-darji.github.io/Fake-wedding-website/" target="_blank" rel="noopener noreferrer">
-      Fake Wedding
-    </a>
-  </h3>
-  <p>Event Tickets • Payments • Firebase</p>
-</div>
+          <div class="project-card">
+            <div class="icon" style="background-color:#fde68a;"></div>
+            <h3>
+              <a href="https://digital-yeti-469507-v1.web.app/" target="_blank" rel="noopener noreferrer">
+                Khushtara Consulting
+              </a>
+            </h3>
+            <p>Financial Platform • React • Firebase</p>
+          </div>
 
-<div class="project-card">
-  <div class="icon" style="background-color:#93c5fd;"></div>
-  <h3>
-    <a href="https://retrotiledriving.vercel.app/" target="_blank" rel="noopener noreferrer">
-      Retro Tile Driving
-    </a>
-  </h3>
-  <p>Pixel Game • HTML5 Canvas • JS</p>
-</div>
+          <div class="project-card">
+            <div class="icon" style="background-color:#c4b5fd;"></div>
+            <h3>
+              <a href="https://maulik-darji.github.io/Fake-wedding-website/" target="_blank" rel="noopener noreferrer">
+                Fake Wedding
+              </a>
+            </h3>
+            <p>Event Tickets • Payments • Firebase</p>
+          </div>
 
-<div class="project-card">
-  <div class="icon" style="background-color:#a7f3d0;"></div>
-  <h3>
-    <a href="https://maulik-ecommerce-site.vercel.app/product/p1" target="_blank" rel="noopener noreferrer">
-      Brush E-Commerce
-    </a>
-  </h3>
-  <p>E-Commerce • React • Firebase</p>
-</div>
+          <div class="project-card">
+            <div class="icon" style="background-color:#93c5fd;"></div>
+            <h3>
+              <a href="https://retrotiledriving.vercel.app/" target="_blank" rel="noopener noreferrer">
+                Retro Tile Driving
+              </a>
+            </h3>
+            <p>Pixel Game • HTML5 Canvas • JS</p>
+          </div>
 
-<div class="project-card">
-  <div class="icon" style="background-color:#fcd34d;"></div>
-  <h3>
-    <a href="https://engineeringnerds.netlify.app/" target="_blank" rel="noopener noreferrer">
-      LocalKaam
-    </a>
-  </h3>
-  <p>Android App • Firebase • Jobs</p>
-</div>
+          <div class="project-card">
+            <div class="icon" style="background-color:#a7f3d0;"></div>
+            <h3>
+              <a href="https://maulik-ecommerce-site.vercel.app/product/p1" target="_blank" rel="noopener noreferrer">
+                Brush E-Commerce
+              </a>
+            </h3>
+            <p>E-Commerce • React • Firebase</p>
+          </div>
+
+          <div class="project-card">
+            <div class="icon" style="background-color:#fcd34d;"></div>
+            <h3>
+              <a href="https://engineeringnerds.netlify.app/" target="_blank" rel="noopener noreferrer">
+                LocalKaam
+              </a>
+            </h3>
+            <p>Android App • Firebase • Jobs</p>
+          </div>
 
 
           <div class="project-card">
             <div class="icon" style="background-color: #ffec80;"></div>
-            <h3><a href="https://engineeringnerds.netlify.app/" target="_blank" rel="noopener noreferrer">Engineering Nerds</a></h3>
+            <h3><a href="https://engineeringnerds.netlify.app/" target="_blank" rel="noopener noreferrer">Engineering
+                Nerds</a></h3>
             <p>Jul 20, 2024</p>
           </div>
           <div class="project-card">
             <div class="icon" style="background-color: #ffaa80;"></div>
-            <h3><a href="https://maulik-darji-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">Portfolio Website</a></h3>
+            <h3><a href="https://maulik-darji-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">Portfolio
+                Website</a></h3>
             <p>June 5, 2025</p>
           </div>
           <div class="project-card">
             <div class="icon" style="background-color: #b3a4ff;"></div>
-            <h3><a href="https://github.com/Maulik-darji/KisanKart" target="_blank" rel="noopener noreferrer">KisanKart</a></h3>
+            <h3><a href="https://github.com/Maulik-darji/KisanKart" target="_blank"
+                rel="noopener noreferrer">KisanKart</a></h3>
             <p>Jan 31, 2025 • Frontend Developer/Backend Developer</p>
           </div>
           <div class="project-card">
             <div class="icon" style="background-color: #a4e4d4;"></div>
-            <h3><a href="https://github.com/Maulik-darji/google-sheet-credential-extractor" target="_blank" rel="noopener noreferrer">Spreadsheet Extractor</a></h3>
+            <h3><a href="https://github.com/Maulik-darji/google-sheet-credential-extractor" target="_blank"
+                rel="noopener noreferrer">Spreadsheet Extractor</a></h3>
             <p>June 3, 2025</p>
           </div>
           <div class="project-card">
             <div class="icon" style="background-color: #ffcc66;"></div>
-            <h3><a href="https://github.com/Maulik-darji/Chrome-Live-Clock-Extension" target="_blank" rel="noopener noreferrer">Live Clock Extension</a></h3>
+            <h3><a href="https://github.com/Maulik-darji/Chrome-Live-Clock-Extension" target="_blank"
+                rel="noopener noreferrer">Live Clock Extension</a></h3>
             <p>Nov 9, 2024 • Frontend Developer • Productivity</p>
           </div>
           <div class="project-card">
             <div class="icon" style="background-color: #66cccc;"></div>
-            <h3><a href="https://github.com/Maulik-darji/GoogleClassroom-Darkmode" target="_blank" rel="noopener noreferrer">Live Clock Extension</a></h3>
+            <h3><a href="https://github.com/Maulik-darji/GoogleClassroom-Darkmode" target="_blank"
+                rel="noopener noreferrer">Live Clock Extension</a></h3>
             <p>Nov 12, 2024 • Frontend Developer • Productivity</p>
           </div>
         </div>
@@ -1684,17 +1714,29 @@ img.verified {
       <section class="experience" id="experience">
         <h2>Experience</h2>
         <div class="exp-card">
-          <div class="icon" style="background: url('SRC/Experince Images/basicaly.png'); background-size: cover; background-position: center;"></div>
-        <div class="details">
-          <h3>Founder & Full Stack Developer</h3>
-          <div class="meta">2024 – Present • Basicaly.xyz • Ahmedabad, Gujarat</div>
-          <p>
-            Founded and developed Basicaly, a full-stack web platform built using React and Firebase. 
-            Designed and implemented real-time anonymous chat, global communities, responsive UI, 
-            and backend automation using Firebase Cloud Functions.
-          </p>
+          <div class="icon" style="background-color:#4fa4ff;">
+          </div>
+          <div class="details">
+            <h3>Founder & Full Stack Developer</h3>
+            <div class="meta">2026 - Present • Bharatcastat.web.app • Ahmedabad, Gujarat </div>
+            <p>
+              Currently Working on Bharat Cast. Details yet to be declare.
+            </p>
+          </div>
         </div>
-      </div>
+        <div class="exp-card">
+          <div class="icon"
+            style="background: url('SRC/Experince Images/basicaly.png'); background-size: cover; background-position: center;">
+          </div>
+          <div class="details">
+            <h3>Founder & Full Stack Developer</h3>
+            <div class="meta">2024 – Present • Basicaly.xyz • Ahmedabad, Gujarat</div>
+            <p>
+              Founded and developed Basicaly, a Full-stack social platform. Attracted 300+ users. Was First Full Working
+              Project.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section class="education" id="education">
@@ -1704,19 +1746,23 @@ img.verified {
           <div class="details">
             <h3>Bachelor of Technology in Computer Science (CSE)</h3>
             <div class="meta">Jun 23 – Present (2027) •
-              <a href="https://admissions.indusuni.ac.in/" target="_blank" style="color: inherit; text-decoration: underline;">Indus University</a> • Ahmedabad, Gujarat
+              <a href="https://admissions.indusuni.ac.in/" target="_blank"
+                style="color: inherit; text-decoration: underline;">Indus University</a> • Ahmedabad, Gujarat
             </div>
-            <p>Currently studying Computer Science with a passion for building impactful tech solutions—actively applying skills to grow a startup.</p>
+            <p>Currently studying Computer Science with a passion for building impactful tech solutions—actively
+              applying skills to grow a startup.</p>
           </div>
         </div>
         <div class="edu-card">
           <div class="icon" style="background: url(SRC/Education/school.jpg); background-size: cover;"></div>
           <div class="details">
             <h3>Pre-University Education</h3>
-            <div class="meta">Jun 11 – Jun 13 • 
-              <a href="https://amd.sgvp.org/" target="_blank" style="color: inherit; text-decoration: underline;">SGVP International School</a> • Ahmedabad, Gujarat
+            <div class="meta">Jun 11 – Jun 13 •
+              <a href="https://amd.sgvp.org/" target="_blank" style="color: inherit; text-decoration: underline;">SGVP
+                International School</a> • Ahmedabad, Gujarat
             </div>
-            <p>Graduated with honors. Relevant coursework included Advanced Algorithms, Web Development, and User Interface Design.</p>
+            <p>Graduated with honors. Relevant coursework included Advanced Algorithms, Web Development, and User
+              Interface Design.</p>
           </div>
         </div>
       </section>
@@ -1724,23 +1770,26 @@ img.verified {
       <section class="certifications" id="certifications">
         <h2>License & Certification</h2>
         <div class="cert-card">
-          <div class="icon" style="background: url(SRC/Certification/freecodecamp.png); background-size: cover;" ></div>
+          <div class="icon" style="background: url(SRC/Certification/freecodecamp.png); background-size: cover;"></div>
           <div class="details">
-            <h3><a href="https://www.freecodecamp.org/certification/Maulik_Darji/responsive-web-design" target="_blank" style="color: inherit; text-decoration: none;">Responsive Web Design</a></h3>
+            <h3><a href="https://www.freecodecamp.org/certification/Maulik_Darji/responsive-web-design" target="_blank"
+                style="color: inherit; text-decoration: none;">Responsive Web Design</a></h3>
             <div class="meta">Issued 2024</div>
           </div>
         </div>
         <div class="cert-card">
           <div class="icon" style="background: url(SRC/Certification/postman.png); background-size: cover;"></div>
           <div class="details">
-            <h3><a href="SRC/Certification/postman.png" target="_blank" style="color: inherit; text-decoration: none;">Postman API Fundamentals Student Expert</a></h3>
+            <h3><a href="SRC/Certification/postman.png" target="_blank"
+                style="color: inherit; text-decoration: none;">Postman API Fundamentals Student Expert</a></h3>
             <div class="meta">Issued 2024</div>
           </div>
         </div>
         <div class="cert-card">
           <div class="icon" style="background: url(SRC/Certification/collegecerti.jpg); background-size: cover;"></div>
           <div class="details">
-            <h3><a href="SRC/Certification/collegecerti.jpg" target="_blank" style="color: inherit; text-decoration: none;">Introduction to IoT - Indus University</a></h3>
+            <h3><a href="SRC/Certification/collegecerti.jpg" target="_blank"
+                style="color: inherit; text-decoration: none;">Introduction to IoT - Indus University</a></h3>
             <div class="meta">Issued 2023</div>
           </div>
         </div>
@@ -1753,7 +1802,9 @@ img.verified {
           <div class="details">
             <h3>Darshan Parmar</h3>
             <div class="meta">Engineering Student at (IIEST), Shibpur, worked with Maulik on the same team</div>
-            <p>Maulik’s expertise has been crucial in turning our ambitious project ideas into reality at Omega. His proficiency in both front-end and back-end development ensures a seamless integration of features, delivering a user experience that’s both intuitive and high-performing.</p>
+            <p>Maulik’s expertise has been crucial in turning our ambitious project ideas into reality at Omega. His
+              proficiency in both front-end and back-end development ensures a seamless integration of features,
+              delivering a user experience that’s both intuitive and high-performing.</p>
           </div>
         </div>
         <div class="test-card">
@@ -1761,7 +1812,9 @@ img.verified {
           <div class="details">
             <h3>Yug Zadafiya</h3>
             <div class="meta">Engineering Student at Indus Unviersity, Ahmedabad</div>
-            <p>Having worked alongside Maulik at Wagerzap, I’ve been consistently impressed by his exceptional skills as a frontend engineer. Maulik’s hands-on approach and dedication to robust web and mobile applications have greatly contributed to our project’s success.</p>
+            <p>Having worked alongside Maulik at Wagerzap, I’ve been consistently impressed by his exceptional skills as
+              a frontend engineer. Maulik’s hands-on approach and dedication to robust web and mobile applications have
+              greatly contributed to our project’s success.</p>
           </div>
         </div>
         <div class="test-card">
@@ -1769,17 +1822,20 @@ img.verified {
           <div class="details">
             <h3>Nikhil Suthar</h3>
             <div class="meta">Engineering Student at Indus Unviersity, Ahmedabad</div>
-            <p>Maulik’s attention to detail and problem-solving mindset stood out during our time at Wagerzap. He consistently delivered high-quality UI implementations and collaborated seamlessly with the team to bring our vision to life.</p>
+            <p>Maulik’s attention to detail and problem-solving mindset stood out during our time at Wagerzap. He
+              consistently delivered high-quality UI implementations and collaborated seamlessly with the team to bring
+              our vision to life.</p>
           </div>
         </div>
-      </section>  
+      </section>
 
       <section class="contact" id="contact">
         <h2>Contact</h2>
         <div class="contact-details">
           <div class="contact-item">
             <img src="SRC/mail.svg" alt="Email Icon" />
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=maulik.darji2005@gmail.com" target="_blank" rel="noopener noreferrer">
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=maulik.darji2005@gmail.com" target="_blank"
+              rel="noopener noreferrer">
               maulik.darji2005@gmail.com
             </a>
           </div>
@@ -1805,8 +1861,8 @@ img.verified {
       </section>
 
       <div class="footer"><span style="user-select: none;">
-        Made with ❤️ by Maulik Darji
-      </span>
+          Made with ❤️ by Maulik Darji
+        </span>
       </div>
     </div>
   </div>
@@ -2018,4 +2074,5 @@ img.verified {
     });
   </script>
 </body>
+
 </html>
